@@ -1,0 +1,110 @@
+﻿<Page x:Class="pr7trpo.Pages.AppointmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" d:DesignWidth="800"
+      Title="AppointmentPage" Height="1000"
+      Background="{StaticResource PrimaryBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Style="{StaticResource DefaultBorderStyle}">
+            <StackPanel>
+                <Label Content="Новый прием" 
+                       Style="{StaticResource HeaderLabelStyle}"/>
+
+                <Label Content="Пациент:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="PatientInfoTextBox" 
+                         Style="{StaticResource DefaultTextBoxStyle}"
+                         IsReadOnly="True"/>
+
+                <TextBlock x:Name="PatientIdTextBlock" 
+                           Style="{StaticResource TextBlockWithBottomMarginStyle}"/>
+                <StackPanel>
+                    <Label Content="Возраст:" 
+                           Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="AgeTextBlock" 
+                               Style="{StaticResource TextBlockWithBottomMarginStyle}"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="Статус:" 
+                           Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="StatusTextBlock" 
+                               Style="{StaticResource TextBlockWithBottomMarginStyle}"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="Последний прием:" 
+                           Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="DaysSinceLastAppointmentTextBlock"
+                               Style="{StaticResource TextBlockWithBottomMarginStyle}"/>
+                </StackPanel>
+
+                <Label Content="Дата:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <DatePicker Style="{StaticResource DefaultDatePickerStyle}"
+                            SelectedDate="{Binding Date, Mode=TwoWay}"/>
+
+                <Label Content="Диагноз:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox Style="{StaticResource TextBoxHeight60Style}"
+                         Text="{Binding Diagnosis, Mode=TwoWay}"/>
+
+                <Label Content="Рекомендации:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox Style="{StaticResource TextBoxHeight80Style}"
+                         Text="{Binding Recommendations, Mode=TwoWay}"/>
+
+                <StackPanel Style="{StaticResource HorizontalStackPanelStyle}">
+                    <Button x:Name="SaveButton" 
+                            Content="Сохранить прием" 
+                            Style="{StaticResource MediumButtonStyle}"
+                            Click="SaveButton_Click"/>
+                    <Button x:Name="EditPatientButton" 
+                            Content="Изменить информацию" 
+                            Style="{StaticResource WideButtonStyle}"
+                            Click="EditPatientButton_Click"/>
+                    <Button x:Name="BackButton"
+                            Content="Назад"
+                            Style="{StaticResource NarrowButtonStyle}"
+                            Click="BackButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" 
+                Style="{StaticResource DefaultBorderStyle}">
+            <StackPanel>
+                <Label Content="История приемов" 
+                       Style="{StaticResource HeaderLabelStyle}"/>
+                <ListView x:Name="AppointmentsListView"
+                          Style="{StaticResource ListViewWithBottomMarginStyle}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Style="{StaticResource DataTemplateStackPanelStyle}">
+                                <StackPanel Style="{StaticResource HorizontalDataTemplateStackPanelStyle}">
+                                    <TextBlock Text="Дата: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Date}"/>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource HorizontalDataTemplateStackPanelStyle}">
+                                    <TextBlock Text="Диагноз: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Diagnosis}"/>
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource HorizontalDataTemplateStackPanelStyle}">
+                                    <TextBlock Text="Рекомендации: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Recommendations}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

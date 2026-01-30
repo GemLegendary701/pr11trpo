@@ -1,0 +1,35 @@
+﻿<Page x:Class="pr7trpo.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="LoginPage"
+     Background="{DynamicResource PrimaryBackground}">
+
+    <Grid>
+        <Border Style="{StaticResource CenteredBorderStyle}">
+            <StackPanel Style="{StaticResource DefaultStackPanelStyle}">
+                <Label Content="Вход в систему" 
+                       Style="{StaticResource HeaderLabelStyle}"/>
+                <Label Content="ID пользователя:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="UserIdTextBox" 
+                         Style="{StaticResource DefaultTextBoxStyle}"/>
+                <Label Content="Пароль:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <PasswordBox x:Name="PasswordBox" 
+                             Style="{StaticResource PasswordBoxStyle}"/>
+                <Button x:Name="LoginButton" 
+                        Content="Войти" 
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Click="LoginButton_Click"/>
+                <Button x:Name="RegisterButton"
+                        Content="Регистрация"
+                        Style="{StaticResource ButtonWithTopStyle}"
+                        Click="RegisterButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

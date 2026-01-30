@@ -1,0 +1,50 @@
+﻿<Page x:Class="pr7trpo.Pages.RegisterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" d:DesignWidth="800"
+      Title="RegisterPage" Height="650"
+      Background="{DynamicResource PrimaryBackground}">
+
+    <Grid>
+        <Border Style="{StaticResource CenteredBorderStyle}">
+            <StackPanel Style="{StaticResource DefaultStackPanelStyle}">
+                <Label Content="Регистрация пользователя" 
+                       Style="{StaticResource HeaderLabelStyle}"/>
+                <Label Content="Фамилия:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="LastNameTextBox" 
+                         Style="{StaticResource DefaultTextBoxStyle}"/>
+                <Label Content="Имя:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="FirstNameTextBox" 
+                         Style="{StaticResource DefaultTextBoxStyle}"/>
+                <Label Content="Отчество:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="MiddleNameTextBox" 
+                         Style="{StaticResource DefaultTextBoxStyle}"/>
+                <Label Content="Специализация:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="SpecializationTextBox" 
+                         Style="{StaticResource DefaultTextBoxStyle}"/>
+                <Label Content="Пароль:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <PasswordBox x:Name="PasswordBox" 
+                             Style="{StaticResource DefaultPasswordBoxStyle}"/>
+                <Label Content="Подтверждение пароля:" 
+                       Style="{StaticResource LabelStyle}"/>
+                <PasswordBox x:Name="ConfirmPasswordBox" 
+                             Style="{StaticResource PasswordBoxStyle}"/>
+                <Button x:Name="RegisterButton" 
+                        Content="Зарегистрировать" 
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Click="RegisterButton_Click"/>
+                <Button x:Name="BackButton"
+                        Content="Назад"
+                        Style="{StaticResource ButtonWithTopStyle}"
+                        Click="BackButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
